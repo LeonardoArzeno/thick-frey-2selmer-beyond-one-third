@@ -3,7 +3,8 @@
 **Author:** Leonardo Arzeno ([ORCID 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
 **Date:** December 25, 2026 (`v1.0.0`)  
 **MSC 2020:** `Primary 11N36, 11G05; Secondary 11L05, 11F72, 11N13`  
-**Repository:** https://github.com/LeonardoArzeno/thick-frey-2selmer-beyond-one-third
+**Repository:** https://github.com/LeonardoArzeno/thick-frey-2selmer-beyond-one-third  
+**Zenodo DOI:** [10.5281/zenodo.25643595](https://doi.org/10.5281/zenodo.25643595) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643595.svg)](https://doi.org/10.5281/zenodo.25643595)
 
 ## Overview
 
