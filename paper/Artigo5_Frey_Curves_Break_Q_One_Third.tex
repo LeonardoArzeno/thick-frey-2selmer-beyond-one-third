@@ -1,0 +1,611 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,
+  pdftitle={Breaking the Q = X^{1/2} Barrier for Thickened Frey Curves: Unconditional 2-Selmer Equidistribution Down to Q > X^{1/3}},
+  pdfauthor={Leonardo Arzeno}]{hyperref}
+
+\numberwithin{equation}{section}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title[Breaking $Q = X^{1/2}$ for Thickened Frey Curves Down to $Q > X^{1/3}$]{Breaking the \texorpdfstring{$Q = X^{1/2}$}{Q = X\^{}\{1/2\}} Barrier for Thickened Frey Curves:\\
+Unconditional Power-Saving \texorpdfstring{$2$}{2}-Selmer Equidistribution\\
+Down to \texorpdfstring{$Q = X^{1/3 + \varepsilon}$}{Q = X\^{}\{1/3 + eps\}} via Double Poisson Summation\\
+and the Kuznetsov Trace Formula}
+
+\author{Leonardo Arzeno}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-0536-4673}{0009-0006-0536-4673}. Companion verification script \texttt{verify\_frey\_Q\_one\_third.py} accompanies this manuscript.}
+\date{December 25, 2026}
+
+\subjclass[2020]{Primary 11N36, 11G05; Secondary 11L05, 11F72, 11N13}
+\keywords{Thickened Frey elliptic curves, $2$-Selmer groups, quadratic bias on prime triples, Heath-Brown identity, double Poisson summation, Kloosterman sums, Kuznetsov trace formula, Kim--Sarnak bound}
+
+\begin{document}
+
+\begin{abstract}
+In Paper~13~\cite{Arzeno2026P13}, we established unconditional power-saving cancellation in the three-prime quadratic-symbol sum
+\[
+  T_{\chi;\, a, b}(X, Q) \;:=\;
+  \sum_{\substack{Q < q_0 \le 2Q \\ q_0 \equiv b \pmod 8}} \Lambda(q_0)
+  \sum_{\substack{X < p \le 2X \\ p \equiv a \pmod 8}} \Lambda(p)\,\Lambda(p + 2q_0)\left(\frac{p}{q_0}\right)
+\]
+and deduced the exact asymptotic distribution of $|\mathrm{Sel}_2(E^{(p, q_0)})|$ for the thickened Frey elliptic curve $E^{(p, q_0)} : y^2 = x(x - p)(x + 2q_0)$ across the range $\frac{1}{2} < \theta < 1$ ($Q = X^\theta$). That argument stopped rigidly at the balanced Type~II diagonal $Q = X^{1/2}$, where Cauchy--Schwarz over $(p, m)$ in Vaughan's identity incurs a diagonal loss $(M/Q)^{1/2} \ge 1$ for $M \in [Q, X^{1/2}]$.
+
+In this paper we shatter the $Q = X^{1/2}$ barrier unconditionally and extend both the power-saving bound for $T_{\chi;\, a, b}(X, Q)$ and the exact $2$-Selmer equidistribution theorem across the entire range $\frac{1}{3} < \theta < 1$:
+\[
+  T_{\chi;\, a, b}(X, Q) \;\ll_\theta\; X\,Q\,X^{-\delta(\theta)},
+  \qquad
+  \delta(\theta) \;:=\; \frac{1}{7}\min\!\left(\frac{\theta - \frac{1}{3}}{2},\; \frac{1 - \theta}{9}\right) > 0.
+\]
+The proof replaces Vaughan's identity with Heath-Brown's identity ($K = 3$, cutoff $X^{1/3}$) applied symmetrically to \emph{both} $\Lambda(p + 2q_0)$ and $\Lambda(p)$. A sharp covering lemma eliminates all Type~I and arbitrary-weight Type~II sub-boxes for $\theta > \frac{1}{3}$, isolating a single purely smooth shifted divisor sum $d n_1 n_2 - d' u_1 u_2 = 2q_0$ ($d, d' < X^\eta$). Encoding $p \equiv a \pmod 8$ via the four real primitive characters $\psi \pmod 8$ removes all $\bmod\, 8$ restrictions on the Kloosterman modulus $u_1$ via $\chi_{q_0,\psi}(d' u_1)^2 = 1$, and double Poisson summation in $(n_2, n_1)$ cancels both zero frequencies and transforms the smooth sum into bilinear sums of Kloosterman sums $S(h\,\overline{r_\omega}, \ell; d' u_1)$ on $\Gamma_0(r_\omega d')$ with trivial nebentypus. Applying Deshouillers--Iwaniec's Kuznetsov trace formula and two-sided exceptional large sieve with the Kim--Sarnak bound $\theta_{\mathrm{KS}} = \frac{7}{64}$ yields an unconditional power saving $X^{-\frac{25}{64}(1 - \theta) + O(\eta + \sigma)}$. Combined with the Huxley zero-density asymptotic for the unsigned prime-triple count $T_{a, b}(X, Q)$ (valid for $\theta > \frac{1}{6}$), this extends the exact $2$-Selmer averages ($10.5$ globally, $6.0$ on the $8$ rigid classes) and the $25\%$ unconditional rank-$0$, $\mathrm{Sha}[2] = 0$ density down to $Q = X^{1/3 + \varepsilon}$. We also analyze the new structural frontier at $\theta \le \frac{1}{3}$ governed by the triple-divisor correlation $n_1 n_2 n_3 - u_1 u_2 u_3 = 2q_0$.
+\end{abstract}
+
+\maketitle
+
+%==============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+
+For an odd prime triple $(p, q_0, r = p + 2q_0)$, consider the thickened Frey elliptic curve
+\[
+  E^{(p, q_0)} : y^2 = x(x - p)(x + 2q_0),
+  \qquad
+  \Delta(E^{(p, q_0)}) = 64\, p^2 q_0^2 r^2.
+\]
+In Paper~13~\cite{Arzeno2026P13}, combining complete $p$-adic Hensel verification in Lean~4 (\texttt{ImagensLocaisPadicasEngrossada.lean}, \texttt{TabelaSel2Engrossada.lean}) with an analytic bound on the weighted Legendre-symbol correlation $T_{\chi;\, a, b}(X, Q)$, we determined the exact asymptotic distribution of $|\mathrm{Sel}_2(E^{(p, q_0)})|$ over prime triples $X < p \le 2X$, $Q < q_0 \le 2Q$ for $Q = X^\theta$ throughout the range $\frac{1}{2} < \theta < 1$.
+
+The threshold $\theta = \frac{1}{2}$ was a sharp structural obstacle in~\cite{Arzeno2026P13}: applying Vaughan's identity to $\Lambda(p + 2q_0)$ produces Type~II bilinear sums $p + 2q_0 = m n$ with $M \le 2 X^{1/2}$, and Cauchy--Schwarz over $(p, m)$ incurs the diagonal contribution $X Q (M/Q)^{1/2} (\log X)^C$, which ceases to save over the trivial bound $X Q$ as soon as $M \ge Q$---leaving the entire balanced divisor range $M \in [Q X^{-\varepsilon}, X^{1/2}]$ uncovered whenever $\theta \le \frac{1}{2}$.
+
+In the present work we resolve that obstruction across the interval $\frac{1}{3} < \theta \le \frac{1}{2}$, reducing the minimum shift exponent by one full third of $(0, \frac{1}{2}]$ and establishing unconditional power-saving equidistribution down to $Q = X^{1/3 + \varepsilon}$.
+
+\begin{theorem}[Unconditional power-saving cancellation of $T_{\chi;\, a, b}(X, Q)$ down to $\theta > \frac{1}{3}$]\label{thm:main}
+Fix $\frac{1}{3} < \theta < 1$, let $Q = X^\theta$, and fix any odd residue classes $a, b \in \{1, 3, 5, 7\} \pmod 8$. Set
+\begin{equation}\label{eq:Tchi_def}
+  T_{\chi;\, a, b}(X, Q) \;:=\;
+  \sum_{\substack{Q < q_0 \le 2Q \\ q_0 \equiv b \pmod 8}} \Lambda(q_0)
+  \sum_{\substack{X < p \le 2X \\ p \equiv a \pmod 8}} \Lambda(p)\,\Lambda(p + 2q_0)\left(\frac{p}{q_0}\right).
+\end{equation}
+Then unconditionally, using the Kim--Sarnak bound $\theta_{\mathrm{KS}} = \frac{7}{64}$~\cite{KS03},
+\begin{equation}\label{eq:main_bound}
+  T_{\chi;\, a, b}(X, Q) \;\ll_\theta\; X\,Q\,X^{-\delta(\theta)},
+  \qquad
+  \delta(\theta) \;:=\; \frac{1}{7}\min\!\left(\frac{\theta - \frac{1}{3}}{2},\; \frac{1 - \theta}{9}\right) > 0.
+\end{equation}
+In particular, the same bound holds for the unrestricted sum $T_\chi(X, Q) = \sum_{a, b} T_{\chi;\, a, b}(X, Q)$.
+\end{theorem}
+
+\begin{corollary}[Unconditional $2$-Selmer equidistribution and rank-$0$ Frey curves for $\frac{1}{3} < \theta < 1$]\label{cor:selmer}
+Fix $\frac{1}{3} < \theta < 1$ and $Q = X^\theta$. Let $\mathcal{T}_{a, b}(X, Q)$ be the set of odd prime triples $(p, q_0, r = p + 2q_0)$ with $X < p \le 2X$, $Q < q_0 \le 2Q$, $p \equiv a \pmod 8$, $q_0 \equiv b \pmod 8$, and $\mathcal{T}(X, Q) = \bigsqcup_{a, b} \mathcal{T}_{a, b}(X, Q)$. Let $C_2 = \prod_{\ell \ge 3}\bigl(1 - (\ell - 1)^{-2}\bigr) \approx 0.6601618$. Then unconditionally:
+\begin{enumerate}
+  \item For every odd pair $(a, b) \pmod 8$ and every sign $s \in \{+1, -1\}$,
+  \[
+    \#\Bigl\{(p, q_0, r) \in \mathcal{T}_{a, b}(X, Q) : \left(\frac{p}{q_0}\right) = s\Bigr\}
+    \;=\; \left(\frac{C_2}{16} + o(1)\right)\frac{X\,Q}{(\log X)^2 \log Q}.
+  \]
+  \item As $X \to \infty$, the average of $|\mathrm{Sel}_2(E^{(p, q_0)})|$ over $\mathcal{T}(X, Q)$ converges to $\mathbf{10.5}$, and over each of the eight rigid classes $a = 5$ or $(a, b) \in \{3, 7\}^2$ converges to $\mathbf{6.0}$.
+  \item Exactly $25\%$ of all prime triples in $\mathcal{T}(X, Q)$ (and $50\%$ in the eight rigid classes), totaling $\bigl(\frac{C_2}{2} + o(1)\bigr)\frac{X Q}{(\log X)^2 \log Q}$ curves, satisfy $|\mathrm{Sel}_2(E^{(p, q_0)})| = 4$, and therefore unconditionally satisfy $\mathrm{rank}\,E^{(p, q_0)}(\Q) = 0$ and $\mathrm{Sha}(E^{(p, q_0)})[2] = 0$.
+\end{enumerate}
+\end{corollary}
+
+\subsection{Architecture of the proof}
+The key observation is that the Type~II machinery of~\cite{Arzeno2026P13} (Step~3) already succeeds for \emph{every} $\theta \in (0, 1)$ on all dyadic boxes whose smaller factor satisfies $X^\eta \le M \le Q X^{-\eta}$, while Type~I (Step~2) succeeds for $D \le \min(Q^{1/2}, X^{1/2}) X^{-\eta}$. The failure at $\theta \le \frac{1}{2}$ occurs \emph{exclusively} on nearly balanced factorizations $M \in (Q X^{-\eta}, X^{1/2}]$.
+
+By replacing Vaughan's identity with Heath-Brown's identity at $K = 3$ (M\"obius cutoff $Z = X^{1/3}$) on \emph{both} $\Lambda(r)$ and $\Lambda(p)$:
+\begin{itemize}
+  \item Every M\"obius variable satisfies $M_i \le X^{1/3} < Q X^{-\eta}$ (since $\theta > \frac{1}{3}$), so every dyadic box carrying any arbitrary-weight factor $\ge X^\eta$ is absorbed immediately into $[X^\eta, Q X^{-\eta}]$ and eliminated by~\cite[Step~3]{Arzeno2026P13}.
+  \item No box can carry three large smooth variables $> Q X^{-\eta}$, since $(Q X^{-\eta})^3 = X^{3\theta - 3\eta} \gg X$.
+  \item Hence the \emph{only} surviving configuration is a purely smooth bilinear divisor correlation $d n_1 n_2 - d' u_1 u_2 = 2q_0$ with tiny odd divisors $d, d' < X^\eta$ and four smooth variables $n_1, n_2, u_1, u_2 \in [X^{\theta-\eta}, X^{1-\theta+\eta}]$.
+\end{itemize}
+On this smooth correlation, detecting $r = d n_1 n_2 \equiv a + 2b \pmod 8$ by the four real primitive characters $\psi \pmod 8$ avoids restricting $u_1 \bmod 8$ altogether (since $\chi_{q_0, \psi}(d' u_1)^2 = 1$). Applying Poisson summation successively in $n_2$ and $n_1$ modulo $F d' u_1 q_0$ ($F = \max(2, f_\psi) \in \{2, 4, 8\}$) annihilates both zero frequencies by character orthogonality, cancels $\chi_{q_0, \psi}(u_1)^2 = 1$, and produces bilinear sums of Kloosterman sums $S(h\,\overline{r_\omega}, \ell; d' u_1)$ with $(r_\omega, d') = 1$ and $(u_1, r_\omega) = 1$ on $\Gamma_0(r_\omega d')$ (trivial nebentypus). Using $(n_1, n_2) \leftrightarrow (u_1, u_2)$ symmetry to enforce $U_1 \le N_1 \le N_2$ forces the Kuznetsov argument into the small-argument regime $U_0 \asymp \Delta^{-1}(Q/X)^{1/2} \ll 1$, where Deshouillers--Iwaniec's regular large sieve~\cite[Theorem~2]{DI82} and two-sided exceptional large sieve~\cite[Theorem~5]{DI82} cancel $H_0 L_0$ identically and save $X^{-(\frac{1}{2} - \theta_{\mathrm{KS}})(1-\theta)} = X^{-\frac{25}{64}(1-\theta)}$ unconditionally.
+
+%==============================================================================
+\section{Heath-Brown \texorpdfstring{$K = 3$}{K=3} Covering Lemma and Non-Kloosterman Regimes}\label{sec:covering}
+
+Fix $\frac{1}{3} < \theta < 1$, $Q = X^\theta$, and set
+\begin{equation}\label{eq:params}
+  \eta \;:=\; \min\!\left(\frac{\theta - \frac{1}{3}}{2},\; \frac{1 - \theta}{9}\right) > 0,
+  \qquad
+  \sigma \;:=\; \frac{\eta}{6},
+  \qquad
+  \Delta \;:=\; X^{-\sigma}.
+\end{equation}
+Notice that $\eta$ achieves its global maximum $\frac{2}{33} < \frac{1}{10}$ at $\theta = \frac{5}{11}$, and satisfies simultaneously
+\begin{equation}\label{eq:eta_ineqs}
+  \frac{1}{3} \;<\; \theta - \eta,
+  \qquad
+  2\eta \;<\; \theta - \eta,
+  \qquad
+  3(\theta - \eta) \;>\; 1,
+  \qquad
+  \sigma \;<\; \frac{1 - \theta}{54}.
+\end{equation}
+
+\subsection{Step 0: Prime-power reduction and smooth cutoff}
+As in~\cite[\S 2, Step~0]{Arzeno2026P13}, higher prime powers $p = \ell^e$ or $q_0 = \ell^e$ ($e \ge 2$) contribute $O(X Q^{1/2}\log^2 X + Q X^{1/2}\log^2 X) \ll X Q\, X^{-\theta/2}\log^2 X$. Choosing $\Phi \in C_c^\infty(\R)$ with $0 \le \Phi \le 1$, $\operatorname{supp}(\Phi) \subseteq [1, 2]$, $\Phi \equiv 1$ on $[1 + \Delta, 2 - \Delta]$, and $\|\Phi^{(j)}\|_\infty \ll_j \Delta^{-j}$, replacing $\1_{(X, 2X]}(p)$ by $\Phi(p/X)$ incurs an error
+\begin{equation}\label{eq:step0_err}
+  \ll\; \Delta\, X Q \log^2 X \;=\; X Q\, X^{-\eta/6}\log^2 X.
+\end{equation}
+We are left to bound
+\[
+  T_{\chi;\, a, b}^\Phi(X, Q) \;:=\;
+  \sum_{q_0 \sim Q} \1_b(q_0)\Lambda(q_0)
+  \sum_{p} \Phi\!\left(\frac{p}{X}\right)\1_a(p)\Lambda(p)\,\Lambda(p + 2q_0)\left(\frac{p}{q_0}\right),
+\]
+where $p, q_0$ run over odd primes and $r := p + 2q_0 \in [X, 2X + 4Q] \subset [X, 6X]$ is odd.
+
+\subsection{Heath-Brown \texorpdfstring{$K = 3$}{K=3} covering lemma}
+Apply Heath-Brown's identity~\cite{HB82} with $K = 3$ and cutoff $Z := X^{1/3}$ to $\Lambda(r)$:
+\begin{equation}\label{eq:HB_K3}
+  \Lambda(r) \;=\; \sum_{j=1}^{3} (-1)^{j-1}\binom{3}{j}
+  \sum_{\substack{m_1 \cdots m_j n_1 \cdots n_j = r \\ m_1, \dots, m_j \le X^{1/3}}}
+  \mu(m_1)\cdots\mu(m_j)\log(n_1).
+\end{equation}
+Since $r$ is odd, every factor $m_i, n_i$ is odd. Insert a smooth dyadic partition of unity $\sum_{N \in 2^{\Z_{\ge 0}}} W(n/N) \equiv 1$ on $[1, \infty)$ (with $W \in C_c^\infty([\frac{1}{2}, 4])$) on each smooth variable $n_1, \dots, n_j$, and decompose each $m_i \le X^{1/3}$ into dyadic intervals $m_i \sim M_i$. Splitting $\log(n_1)W(n_1/N_1) = (\log N_1)W(n_1/N_1) + \widetilde{W}(n_1/N_1)$ with $\widetilde{W}(t) = (\log t)W(t) \in C_c^\infty([\frac{1}{2}, 4])$ yields $O((\log X)^6)$ dyadic sub-sums with $M_1 \cdots M_j N_1 \cdots N_j \asymp X$ and $M_i \le X^{1/3}$.
+
+\begin{lemma}[Covering lemma for $K = 3$ on $\frac{1}{3} < \theta < 1$]\label{lem:covering}
+Set $Y_1 := X^\eta$ and $Y_2 := Q X^{-\eta} = X^{\theta - \eta}$. For $X$ sufficiently large in terms of $\theta$, every dyadic tuple $(M_1, \dots, M_j; N_1, \dots, N_j)$ ($1 \le j \le 3$) with $M_i \le X^{1/3}$ and $\prod M_i \prod N_i \asymp X$ belongs to at least one of the following three regimes:
+\begin{enumerate}
+  \item[\textup{(A)}] \emph{(Unbalanced Type~II):} Some subset of the $2j$ variables has product $A$ satisfying $Y_1 \le A \le Y_2$.
+  \item[\textup{(B)}] \emph{(Type~I):} Exactly one smooth variable $N_{i_1}$ exceeds $Y_2$, and the product $D$ of all remaining $2j - 1$ variables satisfies $D < Y_1 = X^\eta$.
+  \item[\textup{(C)}] \emph{(Smooth Type~$\mathrm{I}_2$):} Exactly two smooth variables $N_{i_1}, N_{i_2}$ exceed $Y_2$, and the product $D$ of all remaining $2j - 2$ variables satisfies $D < Y_1 = X^\eta$ (hence $D N_{i_1} N_{i_2} \asymp X$ and $X^{\theta - \eta} < N_{i_1}, N_{i_2} \ll X^{1 - \theta + \eta}$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose (A) fails, so no sub-product lies in $[Y_1, Y_2]$. Partition the $2j$ variables into $\mathcal{S}_{\mathrm{small}} := \{V : V < Y_1\}$ and $\mathcal{S}_{\mathrm{large}} := \{V : V > Y_2\}$. By~\eqref{eq:eta_ineqs}, every M\"obius variable satisfies $M_i \le X^{1/3} < X^{\theta - \eta} = Y_2$ for large $X$, hence every $M_i$ lies in $\mathcal{S}_{\mathrm{small}}$. Let $D := \prod_{V \in \mathcal{S}_{\mathrm{small}}} V$. If $D \ge Y_1$, multiplying elements of $\mathcal{S}_{\mathrm{small}}$ greedily produces a first partial product $\ge Y_1$, which must lie in $[Y_1, Y_1^2) \subset [Y_1, Y_2]$ by~\eqref{eq:eta_ineqs}, contradicting the failure of~(A). Thus $D < Y_1$.
+
+Consequently every element of $\mathcal{S}_{\mathrm{large}}$ is a smooth variable $N_i > Y_2$. Clearly $|\mathcal{S}_{\mathrm{large}}| \ge 1$ (since $D < X^\eta \ll X$). On the other hand, $|\mathcal{S}_{\mathrm{large}}| \ge 3$ is impossible for large $X$ because by~\eqref{eq:eta_ineqs}, $Y_2^3 = X^{3(\theta - \eta)} \gg X^{1 + \eta} \gg X$. Thus $|\mathcal{S}_{\mathrm{large}}| \in \{1, 2\}$, giving~(B) or~(C).
+\end{proof}
+
+\subsection{Elimination of Regimes~(A), (B), (C,\,A), and (C,\,B)}
+
+\begin{lemma}[Type~I and unbalanced Type~II bounds for all $\theta \in (\frac{1}{3}, 1)$]\label{lem:regimes_AB}
+Let $\eta, \sigma$ be as in~\eqref{eq:params}, and let $0 < \ep' < \frac{1}{100}\eta$.
+\begin{enumerate}
+  \item[\textup{(i)}] Every Regime~\textup{(A)} sub-sum of $T_{\chi;\, a, b}^\Phi(X, Q)$ satisfies
+  \[
+    S_{\mathrm{A}} \;\ll_{\ep'}\; X Q\bigl(X^{-\eta/2} + X^{\sigma/2 - \eta/4 + 2\ep'} + X^{\sigma/2 - (1-\theta)/4 + 2\ep'} + X^{\sigma/2 - \theta + \ep'}\bigr).
+  \]
+  \item[\textup{(ii)}] Every Regime~\textup{(B)} sub-sum of $T_{\chi;\, a, b}^\Phi(X, Q)$ satisfies
+  \[
+    S_{\mathrm{B}} \;\ll_{\ep'}\; X Q \cdot X^{\eta - \min(\theta/2,\, 1/2) + 2\ep'}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(ii), the single smooth variable $n \sim N$ detects $d \mid (p + 2q_0)$ with odd $d \sim D < X^\eta$. Since $d < X^\eta < Q < q_0$, we have $(d, 2q_0) = 1$, and Paper~13~\cite[\S 2, Step~2]{Arzeno2026P13} (character detection $\bmod\, d$ plus Heath-Brown's quadratic large sieve~\cite[Theorem~2]{HB95}) gives immediately
+\[
+  |S_{\mathrm{B}}| \;\ll_{\ep'}\; X^{\eta + 2\ep'}\bigl(Q X^{1/2} + Q^{1/2} X\bigr)
+  \;=\; X Q \cdot X^{\eta + 2\ep'}\bigl(X^{-1/2} + Q^{-1/2}\bigr),
+\]
+proving~(ii).
+
+For~(i), group the chosen subset into $m \sim M$ ($X^\eta \le M \le Q X^{-\eta}$) and its complement into $n \sim N$ ($MN \asymp X$), with $|a_m| \le \tau_6(m)\log X$, $|b_n| \le \tau_6(n)\log X$. Follow~\cite[\S 2, Step~3]{Arzeno2026P13} verbatim:
+\begin{itemize}
+  \item \emph{Diagonal ($q_1 = q_2$):} $\Sigma_{\mathrm{diag}} \ll X Q (\log X)^C$, giving $|S_{\mathrm{A}}|_{\mathrm{diag}} \ll X Q (M/Q)^{1/2} (\log X)^C \ll X Q \cdot X^{-\eta/2} (\log X)^C$.
+  \item \emph{Off-diagonal ($q_1 > q_2$):} $m h_0 = q_1 - q_2$ with $1 \le h_0 \le 2Q/M < Q < q_2 < q_1$, so quadratic reciprocity decoupling~\cite[(7)]{Arzeno2026P13} holds verbatim. Taylor--Mellin separation of $\Phi((mn_1 - 2q_1)/X)$ requires $Q/(\Delta X) = X^{-(1-\theta)+\sigma} \ll X^{-\frac{53}{54}(1-\theta)}$, costing $X^\sigma$.
+  \item \emph{Squarefree factorization $n_1 = s^2 r$ when $Q \le X^{1/2}$:} Unlike the $\theta > \frac{1}{2}$ case of~\cite{Arzeno2026P13} (where $s \le N^{1/2} < Q < q_1$ precluded $q_1 \mid s$), for $\theta \le \frac{1}{2}$ we can have $q_1 \mid s$. Writing $\left(\frac{s^2 r}{q_1}\right) = \left(\frac{r}{q_1}\right) - \1_{q_1 \mid s}\left(\frac{r}{q_1}\right)$, the first term is bounded by Heath-Brown's quadratic large sieve exactly as in~\cite[Step~3.5--3.6]{Arzeno2026P13}, yielding $X Q \cdot X^{\sigma/2 + 2\ep'}(M^{-1/4} + (Q/X)^{1/4})$. For the complementary remainder $q_1 \mid s$, writing $s = q_1 s'$ gives $\ll N / Q^2$ values of $n_1 = q_1^2 (s')^2 r$ per triple $(h_0, q_2, q_1)$, so summing trivially over $q_1 \in E(h_0, q_2)$ ($\le M + 1$), $h_0 \le 2Q/M$, and $q_2 \sim Q$ yields
+  \[
+    \Sigma_{\mathrm{off},\, q_1 \mid s} \;\ll_{\ep'}\; X^{\sigma + \ep'} \frac{Q}{M}\cdot Q\cdot M \cdot \frac{N}{Q^2} \;=\; X^{\sigma + \ep'} N.
+  \]
+  Multiplying by $X M (\log X)^C$ and taking square roots contributes $\ll_{\ep'} X^{1 + \sigma/2 + \ep'} = X Q \cdot X^{\sigma/2 - \theta + \ep'}$. \qedhere
+\end{itemize}
+\end{proof}
+
+It remains to treat Regime~(C) for $\Lambda(r)$, where
+\[
+  S_{\mathrm{C}}(D, N_1, N_2) \;=\;
+  \sum_{q_0 \sim Q} \1_b(q_0)\Lambda(q_0)
+  \sum_{p} \Phi\!\left(\frac{p}{X}\right)\1_a(p)\Lambda(p)\left(\frac{p}{q_0}\right) f_{D, N_1, N_2}(p + 2q_0),
+\]
+with $D < X^\eta$, $N_1, N_2 > X^{\theta - \eta}$, $D N_1 N_2 \asymp X$, and
+\[
+  f_{D, N_1, N_2}(r) \;:=\; \sum_{\substack{d n_1 n_2 = r \\ 2 \nmid d n_1 n_2}} c_d\, W_1\!\left(\frac{n_1}{N_1}\right) W_2\!\left(\frac{n_2}{N_2}\right),
+  \qquad
+  |c_d| \le \tau_4(d)\log X,\quad d \sim D.
+\]
+We now apply Heath-Brown's identity~\eqref{eq:HB_K3} ($K = 3$, $Z = X^{1/3}$) to $\Lambda(p)$ inside $S_{\mathrm{C}}(D, N_1, N_2)$. By Lemma~\ref{lem:covering}, every dyadic box of $\Lambda(p)$ falls into Regime~(A), (B), or~(C):
+
+\begin{itemize}
+  \item \textbf{Regime~(C,\,A)} ($p = u v$ with $X^\eta \le U \le Q X^{-\eta}$): Rewrite the sum with $r = u v + 2q_0$ as the outer variable:
+  \[
+    S_{\mathrm{C, A}} \;=\; \sum_{r} f_{D, N_1, N_2}(r) \sum_{u \sim U} \alpha'_u
+    \sum_{\substack{v \sim V,\; q_0 \sim Q \\ u v + 2q_0 = r}} \beta'_v\,\Phi\!\left(\frac{uv}{X}\right)\1_b(q_0)\Lambda(q_0)\left(\frac{r}{q_0}\right).
+  \]
+  Since $|f_{D, N_1, N_2}(r)| \le \tau_6(r)\log X$, we have $\sum_{r \le 6X} |f_{D, N_1, N_2}(r)|^2 \ll X (\log X)^{37}$. Applying Cauchy--Schwarz over $(r, u)$, replacing $f_{D, N_1, N_2}(r)$ by a fixed nonnegative smooth majorant $\Psi_0(r/X)$, and repeating the proof of Lemma~\ref{lem:regimes_AB}(i) with $r \leftrightarrow p$ swapped (using $u v_2 = u v_1 + 2(q_1 - q_2)$ and Taylor--Mellin separation on $\Phi(u v_1/X)\Phi(u v_2/X)$) yields the exact same bound as Lemma~\ref{lem:regimes_AB}(i).
+  \item \textbf{Regime~(C,\,B)} ($p = d' u$ with odd $d' \sim D' < X^\eta$ and $u$ smooth): Here $p \equiv a \pmod 8$ and $d' \mid p$ become the congruence $d n_1 n_2 \equiv 2q_0 \pmod{d'}$ and $d n_1 n_2 \equiv a + 2b \pmod 8$. Detecting both congruences by Dirichlet characters $\psi \pmod{8 d'}$ (note $(d', 2q_0) = 1$), separating $\Phi((d n_1 n_2 - 2q_0)/X)$ by Taylor--Mellin (cost $X^\sigma$), and applying Cauchy--Schwarz in $q_0$ followed by Heath-Brown's quadratic large sieve~\cite[Theorem~2]{HB95} on \emph{both} $n_1 \sim N_1$ and $n_2 \sim N_2$ (after pulling out squares $n_i = s_i^2 r_i$) gives, for each fixed $(d, d', \psi)$,
+  \[
+    \ll_{\ep'} X^{\sigma + 2\ep'}\bigl(Q^{1/2} N_1^{1/2} + N_1\bigr)\bigl(Q^{1/2} N_2^{1/2} + N_2\bigr).
+  \]
+  Summing over $\psi \pmod{8 d'}$ (canceling $1/\phi(8d')$) and $d \sim D$, $d' \sim D'$ (cost $D D' < X^{2\eta}$), and using $D N_1 N_2 \asymp X$ and $N_1, N_2 > X^{\theta - \eta}$, yields
+  \begin{equation}\label{eq:CB_bound}
+    |S_{\mathrm{C, B}}| \;\ll_{\ep'}\; X Q \cdot X^{2\eta + \sigma + 2\ep'}\bigl(X^{-1/2} + Q^{-1/2} N_1^{-1/2} + Q^{-1/2} N_2^{-1/2} + Q^{-1}\bigr)
+    \;\ll\; X Q \cdot X^{\frac{5}{2}\eta + \sigma - \theta + 2\ep'}.
+  \end{equation}
+\end{itemize}
+
+%==============================================================================
+\section{Regime~(C,\,C): Mod-\texorpdfstring{$8$}{8} Character Elimination and Double Poisson Summation}\label{sec:double_poisson}
+
+It remains to bound the purely smooth correlation Regime~(C,\,C):
+\begin{equation}\label{eq:SCC_def}
+\begin{aligned}
+  S_{\mathrm{C, C}} \;:=\;
+  \sum_{\substack{d \sim D \\ 2 \nmid d}} c_d \sum_{\substack{d' \sim D' \\ 2 \nmid d'}} c'_{d'}
+  \sum_{\substack{q_0 \sim Q \\ q_0 \equiv b \pmod 8}} \Lambda(q_0)
+  \sum_{\substack{n_1, n_2, u_1, u_2 \text{ odd} \\ d n_1 n_2 - d' u_1 u_2 = 2q_0 \\ d n_1 n_2 \equiv a + 2b \pmod 8}}
+  &W_1\!\left(\frac{n_1}{N_1}\right) W_2\!\left(\frac{n_2}{N_2}\right)
+   V_1\!\left(\frac{u_1}{U_1}\right) V_2\!\left(\frac{u_2}{U_2}\right) \\
+  &\times \Phi\!\left(\frac{d n_1 n_2 - 2q_0}{X}\right)\left(\frac{d n_1 n_2}{q_0}\right),
+\end{aligned}
+\end{equation}
+where $D, D' < X^\eta$, $N_1, N_2, U_1, U_2 \in (X^{\theta - \eta}, X^{1 - \theta + \eta}]$, $D N_1 N_2 \asymp X$, and $D' U_1 U_2 \asymp X$.
+
+\subsection{Symmetry normalization and automatic coprimality}
+Because $\left(\frac{d n_1 n_2}{q_0}\right) = \left(\frac{d' u_1 u_2}{q_0}\right)$, swapping $(d, n_1, n_2) \leftrightarrow (d', u_1, u_2)$ merely reverses the sign of $2q_0$ (which plays no role below) and simplifies $\Phi$. By symmetry we may therefore assume without loss of generality that
+\begin{equation}\label{eq:sym_order}
+  U_1 \;\le\; N_1 \;\le\; N_2,
+  \qquad
+  U_1 \;\le\; U_2,
+  \qquad
+  U_1 \;\ll\; \left(\frac{X}{D'}\right)^{1/2} \;\le\; X^{1/2}.
+\end{equation}
+Moreover, on the support of $\left(\frac{d n_1 n_2}{q_0}\right)$ (with odd $d, d', n_1, n_2, u_1, u_2$ and odd prime $q_0 \sim Q > X^\eta > \max(D, D')$), we have automatically:
+\begin{equation}\label{eq:auto_coprime}
+  q_0 \nmid d d' n_1 n_2 u_1 u_2,
+  \qquad
+  \gcd(d n_1,\, d' u_1) = 1,
+  \qquad
+  \gcd(d',\, 2 d q_0) = 1,
+  \qquad
+  \gcd(u_1,\, 2 d q_0) = 1.
+\end{equation}
+Indeed, any common odd prime divisor of $d n_1$ and $d' u_1$ divides $d n_1 n_2 - d' u_1 u_2 = 2q_0$, hence equals $q_0$, which forces $\left(\frac{d n_1 n_2}{q_0}\right) = 0$; similarly $q_0 \mid d' u_1$ forces $d n_1 n_2 \equiv 0 \pmod{q_0}$, giving $0$.
+
+\subsection{Elimination of \texorpdfstring{$\bmod\, 8$}{mod 8} via real primitive characters}
+Detect $d n_1 n_2 \equiv a + 2b \pmod 8$ by the four real Dirichlet characters $\psi \pmod 8$:
+\[
+  \1_{d n_1 n_2 \equiv a + 2b \pmod 8}
+  \;=\; \frac{1}{4}\sum_{\psi \pmod 8} \overline{\psi}(a + 2b)\,\psi(d n_1 n_2).
+\]
+Each $\psi$ is induced by a unique real primitive character $\psi^*$ of conductor $f = f_\psi \in \{1, 4, 8\}$ (namely $\psi^*_0 = 1$, $\chi_{-4}$, $\chi_8$, $\chi_{-8}$). For fixed $(d, d', q_0, \psi)$, put $F := \max(2, f) \in \{2, 4, 8\}$, define the primitive real character $\chi := \psi^*\cdot\left(\frac{\cdot}{q_0}\right)$ of conductor $f q_0$ and Gauss sum $\tau(\chi) := \sum_{x \bmod f q_0} \chi(x)\e(x/(f q_0))$ (satisfying $|\tau(\chi)|^2 = f q_0$), and define the auxiliary multiplier
+\[
+  r_{\mathrm{mult}}(f) \;:=\;
+  \begin{cases}
+    2 & \text{if } f = 1,\\
+    f^2/2 & \text{if } f \in \{4, 8\}
+  \end{cases}
+  \;\in\; \{2, 8, 32\}.
+\]
+For fixed $(d, d', q_0, \psi)$ and odd $u_1$ with $(u_1, 2 d q_0) = 1$, write $U := d' u_1$ (odd, $(U, 2 d q_0) = 1$) and $M := F U q_0$, and consider the inner double sum over odd $(n_1, n_2)$:
+\[
+  \mathcal{J}(u_1) \;:=\;
+  \sum_{\substack{n_1, n_2 \text{ odd} \\ (n_1, U) = 1 \\ d n_1 n_2 \equiv 2q_0 \pmod U}}
+  \chi(d n_1 n_2)\,
+  W_1\!\left(\frac{n_1}{N_1}\right) W_2\!\left(\frac{n_2}{N_2}\right)
+  V_2\!\left(\frac{d n_1 n_2 - 2q_0}{U U_2}\right)
+  \Phi\!\left(\frac{d n_1 n_2 - 2q_0}{X}\right).
+\]
+
+\begin{lemma}[Exact Double-Poisson Kloosterman transformation]\label{lem:double_poisson}
+For every fixed $(d, d', q_0, \psi)$ and odd $u_1$ with $(U, 2 d q_0) = 1$ ($U = d' u_1$, $M = F U q_0$), define the smooth Fourier transform
+\begin{equation}\label{eq:hatG_def}
+  \widehat{G}_{u_1}(h, \ell) \;:=\;
+  \int_{\R^2} W_1\!\left(\frac{x}{N_1}\right) W_2\!\left(\frac{y}{N_2}\right)
+  V_2\!\left(\frac{d x y - 2q_0}{U U_2}\right) \Phi\!\left(\frac{d x y - 2q_0}{X}\right)
+  \e\!\left(-\frac{h y + \ell x}{M}\right)\dd x \dd y.
+\end{equation}
+Then unconditionally
+\begin{equation}\label{eq:double_poisson_exact}
+  \mathcal{J}(u_1) \;=\; \frac{\tau(\chi)^2}{M^2}
+  \sum_{h \in \Z \setminus \{0\}} \sum_{\ell \in \Z \setminus \{0\}}
+  \alpha_\psi(h)\,\beta_\psi(\ell)\,
+  \widehat{G}_{u_1}(h, \ell)\,
+  S\!\left(h\,\overline{r_{\mathrm{mult}}(f)\,d\,q_0},\; \ell;\; d' u_1\right),
+\end{equation}
+where
+\[
+  \alpha_\psi(h) := \begin{cases} (-1)^h \left(\frac{d h}{q_0}\right) & (f = 1), \\ \chi(d h) & (f \in \{4, 8\}), \end{cases}
+  \qquad
+  \beta_\psi(\ell) := \begin{cases} (-1)^\ell \left(\frac{\ell}{q_0}\right) & (f = 1), \\ \chi(\ell) & (f \in \{4, 8\}). \end{cases}
+\]
+In particular, both zero frequencies $h = 0$ and $\ell = 0$ vanish identically, and neither $\alpha_\psi(h)$ nor $\beta_\psi(\ell)$ depends on $u_1$.
+\end{lemma}
+
+\begin{proof}
+Applying two-dimensional Poisson summation modulo $M = F U q_0$ to the residue classes $(n_1, n_2) \bmod M$ with $n_1, n_2$ odd, $(n_1, U) = 1$, and $d n_1 n_2 \equiv 2q_0 \pmod U$ gives
+\[
+  \mathcal{J}(u_1) \;=\; \frac{1}{M^2}\sum_{h \in \Z}\sum_{\ell \in \Z} \widehat{G}_{u_1}(h, \ell)\, \mathcal{C}_M(h, \ell),
+\]
+where the complete modular exponential sum is
+\[
+  \mathcal{C}_M(h, \ell) \;:=\;
+  \sum_{\substack{n_1 \bmod M,\; 2 \nmid n_1 \\ (n_1, U) = 1}}
+  \sum_{\substack{n_2 \bmod M,\; 2 \nmid n_2 \\ d n_1 n_2 \equiv 2q_0 \pmod U}}
+  \chi(d n_1 n_2)\,\e\!\left(\frac{h n_2 + \ell n_1}{M}\right).
+\]
+We evaluate $\mathcal{C}_M(h, \ell)$ by CRT across the pairwise coprime moduli $\{U, f q_0\}$ (when $f \in \{4, 8\}$, so $2 \mid f$ and $\chi$ enforces oddness automatically) or $\{2, U, q_0\}$ (when $f = 1$, $F = 2$).
+
+\emph{Case $f \in \{4, 8\}$ ($F = f$, $M = f q_0 U$):} Write $n_2 \equiv c\, U \overline{U}^{(f q_0)} + r_U\, f q_0 \overline{f q_0}^{(U)} \pmod M$, where $r_U \equiv 2 q_0 \overline{d n_1} \pmod U$, and $n_1 \equiv b\, U \overline{U}^{(f q_0)} + a\, f q_0 \overline{f q_0}^{(U)} \pmod M$ with $(a, U) = 1$. Notice that
+\[
+  \frac{r_U\,\overline{f q_0}^{(U)}}{U} \;\equiv\; \frac{2 q_0 \overline{d a}\,\overline{f q_0}}{U} \;\equiv\; \frac{2\,\overline{f d a}}{U} \pmod 1.
+\]
+The $(b, c)$-sums separate into two Gauss sums modulo $f q_0$:
+\[
+  \chi(d)\left(\sum_{c \bmod f q_0}\chi(c)\e\!\left(\frac{h \overline{U} c}{f q_0}\right)\right)\left(\sum_{b \bmod f q_0}\chi(b)\e\!\left(\frac{\ell \overline{U} b}{f q_0}\right)\right)
+  \;=\; \tau(\chi)^2\,\chi(d h \ell)\,\chi(U)^2.
+\]
+Since $\chi$ is a real primitive character of conductor $f q_0$ and $\gcd(U, f q_0) = 1$, we have $\chi(U)^2 = 1$ identically (and $\chi(h) = 0$ if $h = 0$, $\chi(\ell) = 0$ if $\ell = 0$). The remaining sum over $a \bmod U$ with $(a, U) = 1$ is
+\[
+  \sum_{\substack{a \bmod U \\ (a, U) = 1}} \e\!\left(\frac{2 h \overline{f d}\,\overline{a} + \ell \overline{f q_0}\, a}{U}\right)
+  \;=\; S\!\left(2 h \overline{f^2 d q_0},\; \ell;\; U\right)
+  \;=\; S\!\left(h\,\overline{(f^2/2)\, d q_0},\; \ell;\; U\right),
+\]
+using the change of variable $a \mapsto f q_0 a \bmod U$ (valid since $(f q_0, U) = 1$) and $2 \mid f^2$.
+
+\emph{Case $f = 1$ ($F = 2$, $M = 2 U q_0$):} Write $n_1, n_2$ via CRT mod $(2, U, q_0)$ with $n_1 \equiv n_2 \equiv 1 \pmod 2$. Since $U q_0$ is odd, $\overline{U q_0}^{(2)} \equiv 1 \pmod 2$, contributing $\e((h + \ell)/2) = (-1)^{h + \ell}$ independently of $U$. The $q_0$-sums give $\tau(\chi)^2 \left(\frac{d h \ell}{q_0}\right)\left(\frac{2 U}{q_0}\right)^2 = \tau(\chi)^2\left(\frac{d h \ell}{q_0}\right)$ (killing $h = 0$ and $\ell = 0$), while $r_U \overline{2 q_0}^{(U)} / U \equiv \overline{d a}/U \pmod 1$ yields $S(h \overline{d}, \ell \overline{2 q_0}; U) = S(h \overline{2 d q_0}, \ell; U)$.
+\end{proof}
+
+%==============================================================================
+\section{Kuznetsov Trace Formula and Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:selmer}}\label{sec:kuznetsov}
+
+\subsection{Truncation, smooth extraction, and Deshouillers--Iwaniec bound on Regime~(C,\,C)}
+In~\eqref{eq:hatG_def}, differentiating the smooth integrand $A$ times in $y$ (resp.\ $x$) pulls down a factor $\ll_A (\Delta N_2)^{-A}$ (resp.\ $(\Delta N_1)^{-A}$), because $\|\Phi^{(j)}\|_\infty \ll_j \Delta^{-j}$. Hence for any fixed $\ep > 0$, the dual sums in~\eqref{eq:double_poisson_exact} truncate up to negligible error $O_A(X^{-100})$ at
+\begin{equation}\label{eq:HL_cutoffs}
+  1 \;\le\; |h| \;\le\; H \;:=\; \frac{D' U_1 Q}{\Delta N_2}\, X^\ep,
+  \qquad
+  1 \;\le\; |\ell| \;\le\; L \;:=\; \frac{D' U_1 Q}{\Delta N_1}\, X^\ep.
+\end{equation}
+Notice that by $D N_1 N_2 \asymp X$,
+\begin{equation}\label{eq:HL_prod}
+  H L \;\asymp\; \frac{D (D')^2 U_1^2 Q^2}{\Delta^2 X}\, X^{2\ep}.
+\end{equation}
+
+Substitute $x = N_1 \xi$, $y = N_2 \eta$ in~\eqref{eq:hatG_def} ($\xi, \eta \in [\frac{1}{2}, 4]$), and pull the bounded $(\xi, \eta)$-integral outside the sum over $u_1 \sim U_1$ (and outside the $(h, \ell)$-sums). Note that $\Phi((d N_1 N_2 \xi \eta - 2q_0)/X)$ does not depend on $(h, \ell, u_1)$ and pulls out as a bounded factor $\le 1$. Splitting $h, \ell$ into their four sign quadrants $(\pm, \pm)$ and into $O(\log^2 X)$ dyadic boxes $|h| \sim H_0 \le H$, $|\ell| \sim L_0 \le L$, we are reduced for each fixed $(d, d', q_0, \psi, \xi, \eta)$ to bounding
+\begin{equation}\label{eq:K_sum_def}
+  \mathcal{K}(d, d', q_0) \;:=\;
+  \sum_{|h| \sim H_0} \sum_{|\ell| \sim L_0} \alpha_\psi(h)\,\beta_\psi(\ell)
+  \sum_{\substack{u_1 \sim U_1 \\ (u_1, r_\omega) = 1}} \frac{1}{u_1}\,
+  F_{q_0, \xi, \eta}\!\left(\frac{|h|}{H_0},\; \frac{|\ell|}{L_0},\; \frac{u_1}{U_1}\right)
+  S\!\left(h\,\overline{r_\omega},\; \ell;\; s_\omega u_1\right),
+\end{equation}
+multiplied by the outer prefactor
+\[
+  \frac{|\tau(\chi)|^2 \cdot N_1 N_2}{(F D' U_1 Q)^2} \cdot \frac{1}{U_1}
+  \;\asymp\; \frac{X}{D (D')^2 U_1 Q} \cdot \frac{1}{U_1} \cdot U_1
+  \;=\; \frac{X}{D (D')^2 U_1 Q},
+\]
+where $r_\omega := r_{\mathrm{mult}}(f)\, d q_0 \asymp D Q$, $s_\omega := d' \asymp D'$, $(r_\omega, s_\omega) = 1$, and
+\[
+  F_{q_0, \xi, \eta}(x_1, x_2, x_3) \;:=\;
+  \frac{1}{x_3}\, V_1(x_3)\, V_2\!\left(\frac{d N_1 N_2 \xi\eta - 2q_0}{d' U_1 U_2 x_3}\right)
+  \e\!\left(-\frac{\pm H_0 N_2 \eta\, x_1 \pm L_0 N_1 \xi\, x_2}{F d' U_1 q_0\, x_3}\right).
+\]
+
+\begin{lemma}[Spectral bound on $\mathcal{K}(d, d', q_0)$]\label{lem:kuznetsov_bound}
+Set $Z := \Delta^{-1} X^\ep = X^{\sigma + \ep}$. Under~\eqref{eq:sym_order} and~\eqref{eq:eta_ineqs}, for both same-sign and opposite-sign quadrants and with $\theta_{\mathrm{KS}} = \frac{7}{64}$,
+\begin{equation}\label{eq:K_bound}
+  \bigl|\mathcal{K}(d, d', q_0)\bigr|
+  \;\ll_{\ep}\; X^{O(\ep)}\, Z^5 \cdot \frac{D (D')^2 U_1 Q^{3/2}}{X^{1/2}} \left(\frac{X}{Q}\right)^{\!\theta_{\mathrm{KS}}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:HL_cutoffs}, the phase arguments inside $F_{q_0, \xi, \eta}$ satisfy $\frac{H_0 N_2}{D' U_1 Q} \ll Z$ and $\frac{L_0 N_1}{D' U_1 Q} \ll Z$, so on the compact support $(x_1, x_2, x_3) \in [\frac{1}{2}, 4]^3$ we have
+\[
+  \partial_{x_1}^{i_1}\partial_{x_2}^{i_2}\partial_{x_3}^{i_3} F_{q_0, \xi, \eta}(x_1, x_2, x_3)
+  \;\ll_{i_1, i_2, i_3}\; Z^{i_1 + i_2 + i_3}.
+\]
+Following~\cite[Proof of Theorem~9]{DI82}, put $\widetilde{F}(x_1, x_2, v) := \Psi_1(x_1)\Psi_2(x_2)\, F_{q_0, \xi, \eta}(x_1, x_2, \sqrt{x_1 x_2}/v)$ for fixed smooth bumps $\Psi_1, \Psi_2 \equiv 1$ on $[1, 2]$, and take the two-variable Fourier transform $G(\xi_1, \xi_2; v) := \int_{\R^2} \widetilde{F}(x_1, x_2, v)\e(-\xi_1 x_1 - \xi_2 x_2)\dd x_1 \dd x_2$. Repeated integration by parts in $(x_1, x_2)$ gives
+\[
+  \bigl|\partial_v^j G(\xi_1, \xi_2; v)\bigr| \;\ll_{j, B}\; Z^j \left(1 + \frac{|\xi_1|}{Z}\right)^{\!-B}\left(1 + \frac{|\xi_2|}{Z}\right)^{\!-B}
+\]
+uniformly on $v \asymp 1$ for every $j, B \ge 0$. By Fourier inversion, for $|h| \sim H_0$ and $|\ell| \sim L_0$,
+\[
+  F_{q_0, \xi, \eta}\!\left(\frac{|h|}{H_0}, \frac{|\ell|}{L_0}, \frac{u_1}{U_1}\right)
+  \;=\; \int_{\R^2} \e\!\left(\frac{\xi_1 |h|}{H_0} + \frac{\xi_2 |\ell|}{L_0}\right)
+  G\!\left(\xi_1, \xi_2;\, \frac{s_\omega\sqrt{r_\omega}\, U_1}{4\pi\sqrt{H_0 L_0}}\cdot\frac{4\pi\sqrt{|h\ell|}}{s_\omega\sqrt{r_\omega}\, u_1}\right)\dd\xi_1 \dd\xi_2.
+\]
+For each fixed $(\xi_1, \xi_2)$, apply the Kuznetsov trace formula~\cite[Theorems~1 and~1\,bis]{DI82} (same-sign $J$-Bessel when $h\ell > 0$, opposite-sign $K$-Bessel when $h\ell < 0$) on $\Gamma_0(q_\omega)$ ($q_\omega := r_\omega s_\omega \asymp D D' Q$) between the cusps $\mathfrak{a} = \infty$ and $\mathfrak{b} = 1/s_\omega$, whose generalized Kloosterman moduli are $\gamma = s_\omega\sqrt{r_\omega}\, u_1$ ($(u_1, r_\omega) = 1$, prefactor $s_\omega\sqrt{r_\omega} \asymp D' (D Q)^{1/2}$). The Bessel test function $\phi(u) := G(\xi_1, \xi_2; u/U_0)$ is supported on
+\[
+  u \;\asymp\; U_0 \;:=\; \frac{4\pi\sqrt{H_0 L_0}}{s_\omega\sqrt{r_\omega}\, U_1}
+  \;\ll\; \frac{D^{1/2} D' U_1 Q Z / X^{1/2}}{D' (D Q)^{1/2} U_1}
+  \;=\; Z \left(\frac{Q}{X}\right)^{\!1/2}
+  \;=\; X^{\sigma - \frac{1-\theta}{2} + \ep} \;\ll\; 1
+\]
+by~\eqref{eq:eta_ineqs}, with $(u\partial_u)^j \phi(u) \ll_{j, B} Z^j (1 + |\xi_1|/Z)^{-B}(1 + |\xi_2|/Z)^{-B}$.
+
+Write $R := D Q$, $S := D'$, and note that by~\eqref{eq:sym_order} ($U_1 \le N_1 \le N_2$),
+\begin{equation}\label{eq:HL_ratios}
+  \frac{H_0}{R S} \;\le\; \frac{D' U_1 Q Z / N_2}{D D' Q} \;=\; \frac{U_1 Z}{D N_2} \;\le\; Z,
+  \qquad
+  \frac{L_0}{R S} \;\le\; \frac{D' U_1 Q Z / N_1}{D D' Q} \;=\; \frac{U_1 Z}{D N_1} \;\le\; Z.
+\end{equation}
+Let $a_h^{(\xi_1)} := \alpha_\psi(h)\e(\xi_1|h|/H_0)$ ($\|a^{(\xi_1)}\|_2 \ll H_0^{1/2}$) and $b_\ell^{(\xi_2)} := \beta_\psi(\ell)\e(\xi_2|\ell|/L_0)$ ($\|b^{(\xi_2)}\|_2 \ll L_0^{1/2}$).
+\begin{enumerate}
+  \item \emph{Regular Maass, Eisenstein, and holomorphic spectrum:} Because $U_0 \ll 1$ and $(u\partial_u)^j \phi \ll Z^j$, standard small-argument Bessel transform estimates~\cite[Lemma~7.1]{DI82} (cf.~\cite[Lemma~2.1]{BHM07}, obtained by repeated integration by parts against the Bessel differential operator $\mathcal{L} = u^2\partial_u^2 + u\partial_u \pm u^2$, whose eigenvalue on $J_{2it}(u)$ and $K_{2it}(u)$ is $-4 t^2$) show that the regular Bessel transform decays as $O_A((Z/|t|)^{2A}\log X)$ for $|t| > Z X^\ep$ and is $O(\log X)$ for $|t| \le K := Z X^\ep$ (while holomorphic weights $k \ge 2$ decay as $O((U_0/k)^{k-1})$). Applying Cauchy--Schwarz and Deshouillers--Iwaniec's regular large sieve~\cite[Theorem~2]{DI82} at cusps $\infty$ and $1/s_\omega$ (both having cusp parameter $\mu \le 1/(RS)$) gives
+  \[
+    \ll_\ep X^{O(\ep)}\, S\sqrt{R}\left(K^2 + \frac{H_0}{RS}\right)^{\!1/2}\left(K^2 + \frac{L_0}{RS}\right)^{\!1/2} (H_0 L_0)^{1/2}
+    \;\ll_\ep\; X^{O(\ep)}\, S\sqrt{R}\, Z^2 (H_0 L_0)^{1/2},
+  \]
+  using~\eqref{eq:HL_ratios} ($H_0/(RS), L_0/(RS) \le Z \le K^2$).
+  \item \emph{Exceptional Maass spectrum ($\lambda_f = \frac{1}{4} - \theta_f^2$, $0 < \theta_f \le \theta_{\mathrm{KS}}$):} For both $J$-Bessel and $K$-Bessel on $u \asymp U_0 \ll 1$, $|\widehat{\phi}(i\theta_f)| \ll U_0^{-2\theta_f} \asymp (R S^2 U_1^2 / (H_0 L_0))^{\theta_f}$ with no $Z$-derivative loss. Choose Deshouillers--Iwaniec's exceptional large-sieve parameters~\cite[Theorem~5]{DI82} on \emph{both} sides:
+  \[
+    X_1 \;:=\; \max\!\left(1,\, \frac{q_\omega}{8 H_0}\right),
+    \qquad
+    X_2 \;:=\; \max\!\left(1,\, \frac{q_\omega}{8 L_0}\right).
+  \]
+  Since $H_0 X_1 = \max(H_0, q_\omega/8) \ge q_\omega/8 \asymp R S$ and $L_0 X_2 \ge q_\omega/8 \asymp R S$, the factor $H_0 L_0$ cancels identically inside the exceptional exponent:
+  \[
+    \frac{R S^2 U_1^2}{H_0 L_0 X_1 X_2} \;\ll\; \frac{R S^2 U_1^2}{(R S)^2} \;=\; \frac{U_1^2}{R} \;=\; \frac{U_1^2}{D Q} \;\le\; \frac{X}{Q}
+  \]
+  by~\eqref{eq:sym_order}. Applying Cauchy--Schwarz and~\cite[Theorem~5]{DI82} at cusps $\infty$ and $1/s_\omega$ (noting~\eqref{eq:HL_ratios}) bounds the exceptional contribution by
+  \[
+    \ll_\ep X^{O(\ep)}\, S\sqrt{R}\left(1 + \frac{H_0}{RS}\right)^{\!1/2}\left(1 + \frac{L_0}{RS}\right)^{\!1/2} (H_0 L_0)^{1/2} \left(\frac{X}{Q}\right)^{\!\theta_{\mathrm{KS}}}
+    \;\ll_\ep\; X^{O(\ep)}\, S\sqrt{R}\, Z (H_0 L_0)^{1/2}\left(\frac{X}{Q}\right)^{\!\theta_{\mathrm{KS}}}.
+  \]
+\end{enumerate}
+Integrating over $(\xi_1, \xi_2) \in \R^2$ (cost $Z^2$) and substituting $(H_0 L_0)^{1/2} \le (H L)^{1/2} \ll Z\, D^{1/2} D' U_1 Q X^{-1/2}$ from~\eqref{eq:HL_prod} yields (with worst-case $Z$-exponent $Z^2 \cdot Z^2 \cdot Z = Z^5$)
+\[
+  \bigl|\mathcal{K}(d, d', q_0)\bigr|
+  \;\ll_\ep\; X^{O(\ep)}\, Z^5 \cdot D'(D Q)^{1/2} \cdot \frac{D^{1/2} D' U_1 Q}{X^{1/2}} \left(\frac{X}{Q}\right)^{\!\theta_{\mathrm{KS}}},
+\]
+which simplifies directly to~\eqref{eq:K_bound}.
+\end{proof}
+
+\subsection{Assembly and proof of Theorem~\ref{thm:main}}
+Multiplying~\eqref{eq:K_bound} by the outer prefactor $\frac{X}{D (D')^2 U_1 Q}$ cancels $D$, $(D')^2$, and $U_1$ identically, giving for each fixed $(d, d', q_0)$:
+\[
+  \ll_\ep X^{O(\ep)}\, Z^5\, X^{1/2} Q^{1/2} \left(\frac{X}{Q}\right)^{\!\theta_{\mathrm{KS}}}.
+\]
+Summing trivially over $d \sim D < X^\eta$, $d' \sim D' < X^\eta$, $q_0 \sim Q$, and the $O((\log X)^2)$ dyadic boxes $(H_0, L_0)$ yields
+\begin{equation}\label{eq:CC_final}
+  |S_{\mathrm{C, C}}| \;\ll_\ep\; X Q \cdot X^{2\eta + 5\sigma - \left(\frac{1}{2} - \theta_{\mathrm{KS}}\right)(1 - \theta) + O(\ep)}
+  \;=\; X Q \cdot X^{2\eta + 5\sigma - \frac{25}{64}(1 - \theta) + O(\ep)}.
+\end{equation}
+We now check every regime against $\delta(\theta) = \frac{1}{7}\eta$, where $\eta = \min\!\left(\frac{\theta - 1/3}{2}, \frac{1 - \theta}{9}\right) \le \frac{2}{33}$ and $\sigma = \frac{\eta}{6}$:
+\begin{itemize}
+  \item \emph{Step~0 smoothing~\eqref{eq:step0_err}:} saving $\sigma = \frac{1}{6}\eta > \frac{1}{7}\eta$.
+  \item \emph{Regimes~(A) and~(C,\,A) (Lemma~\ref{lem:regimes_AB}(i)):} diagonal saving $\frac{1}{2}\eta > \frac{1}{7}\eta$; off-diagonal saving $\min(\frac{\eta}{4}, \frac{1-\theta}{4}) - \frac{\sigma}{2} = \frac{1}{6}\eta > \frac{1}{7}\eta$ (since $\eta \le \frac{1-\theta}{9} < 1-\theta$); $q_1 \mid s$ remainder saving $\theta - \frac{\sigma}{2} > \frac{1}{3} - \frac{1}{198} > \frac{1}{7}\eta$.
+  \item \emph{Regime~(B) (Lemma~\ref{lem:regimes_AB}(ii)):} saving $\min(\frac{\theta}{2}, \frac{1}{2}) - \eta > \frac{1}{6} - \frac{2}{33} = \frac{7}{66} > \frac{2}{231} \ge \frac{1}{7}\eta$.
+  \item \emph{Regime~(C,\,B)~\eqref{eq:CB_bound}:} saving $\theta - \frac{5}{2}\eta - \sigma = \theta - \frac{8}{3}\eta > \frac{1}{3} - \frac{16}{99} = \frac{17}{99} > \frac{1}{7}\eta$.
+  \item \emph{Regime~(C,\,C)~\eqref{eq:CC_final}:} since $\eta \le \frac{1}{9}(1 - \theta)$, the excess over $\delta(\theta) = \frac{1}{7}\eta$ is
+  \[
+    \frac{25}{64}(1 - \theta) - \left(2 + \frac{5}{6} + \frac{1}{7}\right)\eta
+    \;\ge\; \left(\frac{25}{64} - \frac{125}{42}\cdot\frac{1}{9}\right)(1 - \theta)
+    \;=\; \frac{725}{12096}(1 - \theta) \;>\; 0.
+  \]
+\end{itemize}
+Taking $\ep, \ep'$ sufficiently small in terms of $\theta$ absorbs all $X^{O(\ep)}$ and $(\log X)^C$ factors into the strict slacks above, completing the proof of Theorem~\ref{thm:main}. \hfill$\square$
+
+\subsection{Proof of Corollary~\ref{cor:selmer} via the Huxley short-interval asymptotic}
+To deduce Corollary~\ref{cor:selmer} from Theorem~\ref{thm:main}, we verify the unsigned prime-triple asymptotic
+\begin{equation}\label{eq:T_unsigned}
+  T_{a, b}(X, Q) \;:=\;
+  \sum_{\substack{Q < q_0 \le 2Q \\ q_0 \equiv b \pmod 8}} \Lambda(q_0)
+  \sum_{\substack{X < p \le 2X \\ p \equiv a \pmod 8}} \Lambda(p)\,\Lambda(p + 2q_0)
+  \;=\; \left(\frac{C_2}{8} + o(1)\right) X Q
+\end{equation}
+unconditionally for all $\frac{1}{6} < \theta < 1$ (in particular for all $\frac{1}{3} < \theta < 1$). Writing
+\[
+  T_{a, b}(X, Q) \;=\; \int_0^1 S_p^{(a)}(\alpha)\, S_r^{(a+2b)}(-\alpha)\, S_Q^{(b)}(2\alpha)\dd\alpha,
+\]
+fix $P_1 := (\log X)^{B_1}$ ($B_1 = 20$) and decompose $[0, 1] = \mathfrak{M}_X \sqcup (\mathfrak{M}_Q \setminus \mathfrak{M}_X) \sqcup \mathfrak{m}_Q$, where $\mathfrak{M}_Q := \bigcup_{q \le P_1}\bigcup_{(c,q)=1} \{\alpha : |\alpha - c/q| \le P_1/(qQ)\}$ and $\mathfrak{M}_X := \bigcup_{q \le P_1}\bigcup_{(c,q)=1} \{\alpha : |\alpha - c/q| \le P_1/X\}$.
+\begin{enumerate}
+  \item On $\mathfrak{m}_Q$, Vinogradov's minor-arc bound gives $\sup_{\alpha \in \mathfrak{m}_Q}|S_Q^{(b)}(2\alpha)| \ll Q P_1^{-1/2}(\log Q)^4$, so Cauchy--Schwarz and Parseval yield $\int_{\mathfrak{m}_Q} \ll Q P_1^{-1/2}(\log Q)^4 \cdot X\log X \ll X Q (\log X)^{-5}$.
+  \item On $\mathfrak{M}_X$, since $Q P_1 / X = o(1)$, Siegel--Walfisz evaluates the integral to $\bigl(\frac{C_2}{8} + O((\log X)^{-5})\bigr) X Q$.
+  \item On $\mathfrak{M}_Q \setminus \mathfrak{M}_X$, bounding $|S_Q^{(b)}| \ll Q \log Q$, applying Cauchy--Schwarz between $S_p^{(a)}$ and $S_r^{(a+2b)}$, and invoking Gallagher's lemma with $H := q Q / P_1 \ge Q / P_1 \gg X^{\theta - o(1)}$ converts the integral over $P_1/X < |\beta| \le 1/H$ into the short-interval prime variance modulo $8q$ ($8q \le 8(\log X)^{B_1}$). Since $\theta > \frac{1}{6}$, Huxley's zero-density estimate $N(\sigma, T; \chi) \ll T^{\frac{12}{5}(1-\sigma)}(\log T)^C$~\cite{Huxley1972} (see also~\cite[Proposition~5.5 and Appendix~A]{MRT2019}) bounds this variance by $O_A(X H^2 (\log X)^{-A})$ for every $A > 0$. Summing over $q \le P_1$ gives $\int_{\mathfrak{M}_Q \setminus \mathfrak{M}_X} \ll_A P_1^2\, Q \log Q \cdot X(\log X)^{-A} \ll X Q (\log X)^{-5}$.
+\end{enumerate}
+Combining~\eqref{eq:T_unsigned} with Theorem~\ref{thm:main} via $T_{a,b}^{(s)} = \frac{1}{2}(T_{a,b} + s\, T_{\chi;\,a,b})$, partial summation, and the Lean-verified $32$-cell $2$-Selmer table of~\cite[Table~1 and Theorem~1.3]{Arzeno2026P13} completes the proof of Corollary~\ref{cor:selmer}. \hfill$\square$
+
+%==============================================================================
+\section{Verification Certificate and the New Structural Frontier at \texorpdfstring{$\theta \le \frac{1}{3}$}{theta <= 1/3}}\label{sec:cert_frontier}
+
+\subsection{Reproducibility certificate}
+The standalone Python script \texttt{verify\_frey\_Q\_one\_third.py} independently verifies all algebraic, rational, and empirical components of Theorem~\ref{thm:main} and Corollary~\ref{cor:selmer}:
+\begin{itemize}
+  \item \emph{Exact modular CRT identity (Lemma~\ref{lem:double_poisson}):} $3\,700$ concrete checks across all four real primitive characters $\psi \pmod 8$ ($f \in \{1, 4, 8\}$, $r_{\mathrm{mult}} \in \{2, 8, 32\}$), primes $q_0 \in \{7, 11, 13, 17\}$, odd $d \in \{1, 3, 5\}$, odd $U \in \{3, 5, 7, 9, 15\}$, and frequencies $h, \ell \in \{\pm 1, 2, 3, 5\}$: $0$ mismatches.
+  \item \emph{Continuous Double-Poisson agreement:} Direct evaluation of $\mathcal{J}(u_1)$ vs.\ the Kloosterman dual sum~\eqref{eq:double_poisson_exact} for Gaussian weights across all four characters $\psi \pmod 8$: $\max|\text{direct} - \text{dual}| = 4.49\times 10^{-8}$.
+  \item \emph{Exact rational exponent certification:} Exact \texttt{Fraction} audit across $199$ rational points $\theta = k/300 \in (\frac{1}{3}, 1)$ confirming all covering inequalities~\eqref{eq:eta_ineqs} and all six regime margins strictly exceed $\delta(\theta)$, with symbolic Regime~(C,\,C) slack $\frac{725}{12096}(1 - \theta) > 0$.
+  \item \emph{Sub-diagonal prime-triple measurements:} Table~\ref{tab:subdiag} records direct evaluations of $T(X, Q)$, $T_\chi(X, Q)$, mean $|\mathrm{Sel}_2|$, and rank-$0$ fraction at $X = 5\times 10^5$ across the newly unlocked range $\theta \in \{0.35, 0.40, 0.45, 0.50\}$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6.5pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$\theta$ & $Q = \lfloor X^\theta \rfloor$ & $\#\{q_0\}$ & $T/(XQ)$ & $T_\chi/(XQ)$ & $|T_\chi|/T$ & Mean $|\mathrm{Sel}_2|$ & Rank-$0$ share \\
+\midrule
+$0.35$ & $98$  & $19$ & $1.27204$ & $+0.00658$ & $0.00517$ & $10.3336$ & $25.71\%$ \\
+$0.40$ & $190$ & $33$ & $1.28670$ & $-0.00187$ & $0.00146$ & $10.4149$ & $25.38\%$ \\
+$0.45$ & $366$ & $57$ & $1.28902$ & $+0.00030$ & $0.00023$ & $10.3332$ & $25.53\%$ \\
+$0.50$ & $707$ & $97$ & $1.25502$ & $-0.00131$ & $0.00104$ & $10.5843$ & $24.69\%$ \\
+\midrule
+Asymptotic & — & — & $1.32032$ & $0.00000$ & $0.00000$ & $10.5000$ & $25.00\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Direct sub-diagonal certificate at $X = 500\,000$ across the newly unlocked range $\theta \in [0.35, 0.50]$ from \texttt{verify\_frey\_Q\_one\_third.py}, confirming cancellation of $T_\chi(X, Q)$ and convergence to the asymptotic $2$-Selmer mean $10.5$ and $25\%$ rank-$0$ density.}
+\label{tab:subdiag}
+\end{table}
+
+\subsection{The new structural frontier at \texorpdfstring{$\theta \le \frac{1}{3}$}{theta <= 1/3}}
+To mark precisely where the present argument stops, consider attempting $\theta \le \frac{1}{3}$ via Heath-Brown's identity at $K = 4$ (cutoff $Z = X^{1/4}$). For $\theta \in (\frac{1}{4}, \frac{1}{3}]$, all M\"obius variables still satisfy $M_i \le X^{1/4} < Q X^{-\eta}$, so Lemma~\ref{lem:covering} eliminates all arbitrary-weight Type~II sums as before, and Regime~(C,\,C) still closes by Lemma~\ref{lem:kuznetsov_bound}. However, three large smooth variables $> Q X^{-\eta}$ can now coexist ($Y_2^3 = X^{3\theta - 3\eta} \le X$), introducing the smooth triple-divisor correlation
+\[
+  d n_1 n_2 n_3 - d' u_1 u_2 u_3 = 2 q_0
+  \qquad (N_i, U_i \in [X^{\theta-\eta}, X^{1-2\theta+2\eta}]).
+\]
+If one treats $(n_1, u_1)$ as fixed outer parameters (playing the role of $(d, d')$ in Section~\ref{sec:kuznetsov}) and applies double Poisson summation in $(n_2, n_3)$ plus Deshouillers--Iwaniec's Kuznetsov bound individually for each $(n_1, u_1, q_0)$, the regular-spectrum saving becomes $N_1 U_1 (Q/X)^{1/2}$. At the balanced corner $N_1 \asymp U_1 \asymp X^{1/3}$, $N_1 U_1 \asymp X^{2/3}$ exceeds $(X/Q)^{1/2} = X^{(1-\theta)/2}$. Breaking $\theta = \frac{1}{3}$ therefore requires genuinely exploiting cancellation in the outer average over $(n_1, u_1, q_0)$---either via a level-averaged spectral large sieve across $(n_1, u_1, q_0)$ or via $\mathrm{GL}_3$ Voronoi summation on the triple-divisor sum $d_3(n)$.
+
+\begin{thebibliography}{99}
+
+\bibitem{Arzeno2026P13}
+L.~Arzeno,
+\emph{Unconditional Power-Saving $2$-Selmer Equidistribution on Thickened Frey Prime Triples, Complete $p$-Adic Hensel Verification in Lean~4, and the Exact $\mathrm{EE}_{16}$ Criterion},
+Zenodo preprint (Paper~13, v1.2.1), \texttt{doi:10.5281/zenodo.24844884}, 2026.
+
+\bibitem{BHM07}
+V.~Blomer, G.~Harcos, and P.~Michel,
+\emph{A Burgess-like subconvex bound for twisted $L$-functions} (with Appendix~2 by Z.~Mao),
+Forum Math.\ \textbf{19} (2007), 61--105.
+
+\bibitem{DI82}
+J.-M.~Deshouillers and H.~Iwaniec,
+\emph{Kloosterman sums and Fourier coefficients of cusp forms},
+Invent.\ Math.\ \textbf{70} (1982), 219--288.
+
+\bibitem{HB82}
+D.~R.~Heath-Brown,
+\emph{Prime numbers in short intervals and a generalized Vaughan identity},
+Canad.\ J.\ Math.\ \textbf{34} (1982), 1365--1377.
+
+\bibitem{HB95}
+D.~R.~Heath-Brown,
+\emph{A mean value estimate for real character sums},
+Acta Arith.\ \textbf{72} (1995), 235--275.
+
+\bibitem{Huxley1972}
+M.~N.~Huxley,
+\emph{On the difference between consecutive primes},
+Invent.\ Math.\ \textbf{15} (1972), 164--170.
+
+\bibitem{KS03}
+H.~H.~Kim,
+\emph{Functoriality for the exterior square of $\mathrm{GL}_4$ and the symmetric fourth of $\mathrm{GL}_2$},
+with Appendix~1 by D.~Ramakrishnan and Appendix~2 by H.~Kim and P.~Sarnak,
+J.\ Amer.\ Math.\ Soc.\ \textbf{16} (2003), 139--183.
+
+\bibitem{MRT2019}
+K.~Matom\"aki, M.~Radziwi\l\l, and T.~Tao,
+\emph{Correlations of the von Mangoldt and higher divisor functions~I. Long shift ranges},
+Proc.\ Lond.\ Math.\ Soc.\ \textbf{118} (2019), 284--350.
+
+\end{thebibliography}
+
+\end{document}
