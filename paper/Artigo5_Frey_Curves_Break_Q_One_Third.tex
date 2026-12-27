@@ -141,7 +141,7 @@ Notice that $\eta$ achieves its global maximum $\frac{2}{33} < \frac{1}{10}$ at 
   \qquad
   3(\theta - \eta) \;>\; 1,
   \qquad
-  \sigma \;<\; \frac{1 - \theta}{54}.
+  \sigma \;\le\; \frac{1 - \theta}{54}.
 \end{equation}
 
 \subsection{Step 0: Prime-power reduction and smooth cutoff}
@@ -158,16 +158,16 @@ We are left to bound
 where $p, q_0$ run over odd primes and $r := p + 2q_0 \in [X, 2X + 4Q] \subset [X, 6X]$ is odd.
 
 \subsection{Heath-Brown \texorpdfstring{$K = 3$}{K=3} covering lemma}
-Apply Heath-Brown's identity~\cite{HB82} with $K = 3$ and cutoff $Z := X^{1/3}$ to $\Lambda(r)$:
+Apply Heath-Brown's identity~\cite{HB82} with $K = 3$ and cutoff $Z := (6X)^{1/3}$ (valid for all $r < Z^3 = 6X$, covering $r = p + 2q_0 \le 2X + 4Q$) to $\Lambda(r)$:
 \begin{equation}\label{eq:HB_K3}
   \Lambda(r) \;=\; \sum_{j=1}^{3} (-1)^{j-1}\binom{3}{j}
-  \sum_{\substack{m_1 \cdots m_j n_1 \cdots n_j = r \\ m_1, \dots, m_j \le X^{1/3}}}
+  \sum_{\substack{m_1 \cdots m_j n_1 \cdots n_j = r \\ m_1, \dots, m_j \le (6X)^{1/3}}}
   \mu(m_1)\cdots\mu(m_j)\log(n_1).
 \end{equation}
-Since $r$ is odd, every factor $m_i, n_i$ is odd. Insert a smooth dyadic partition of unity $\sum_{N \in 2^{\Z_{\ge 0}}} W(n/N) \equiv 1$ on $[1, \infty)$ (with $W \in C_c^\infty([\frac{1}{2}, 4])$) on each smooth variable $n_1, \dots, n_j$, and decompose each $m_i \le X^{1/3}$ into dyadic intervals $m_i \sim M_i$. Splitting $\log(n_1)W(n_1/N_1) = (\log N_1)W(n_1/N_1) + \widetilde{W}(n_1/N_1)$ with $\widetilde{W}(t) = (\log t)W(t) \in C_c^\infty([\frac{1}{2}, 4])$ yields $O((\log X)^6)$ dyadic sub-sums with $M_1 \cdots M_j N_1 \cdots N_j \asymp X$ and $M_i \le X^{1/3}$.
+Since $r$ is odd, every factor $m_i, n_i$ is odd. Insert a smooth dyadic partition of unity $\sum_{N \in 2^{\Z_{\ge 0}}} W(n/N) \equiv 1$ on $[1, \infty)$ (with $W \in C_c^\infty([\frac{1}{2}, 4])$) on each smooth variable $n_1, \dots, n_j$, and decompose each $m_i \le (6X)^{1/3}$ into dyadic intervals $m_i \sim M_i$. Splitting $\log(n_1)W(n_1/N_1) = (\log N_1)W(n_1/N_1) + \widetilde{W}(n_1/N_1)$ with $\widetilde{W}(t) = (\log t)W(t) \in C_c^\infty([\frac{1}{2}, 4])$ yields $O((\log X)^6)$ dyadic sub-sums with $M_1 \cdots M_j N_1 \cdots N_j \asymp X$ and $M_i \le (6X)^{1/3}$.
 
 \begin{lemma}[Covering lemma for $K = 3$ on $\frac{1}{3} < \theta < 1$]\label{lem:covering}
-Set $Y_1 := X^\eta$ and $Y_2 := Q X^{-\eta} = X^{\theta - \eta}$. For $X$ sufficiently large in terms of $\theta$, every dyadic tuple $(M_1, \dots, M_j; N_1, \dots, N_j)$ ($1 \le j \le 3$) with $M_i \le X^{1/3}$ and $\prod M_i \prod N_i \asymp X$ belongs to at least one of the following three regimes:
+Set $Y_1 := X^\eta$ and $Y_2 := Q X^{-\eta} = X^{\theta - \eta}$. For $X$ sufficiently large in terms of $\theta$, every dyadic tuple $(M_1, \dots, M_j; N_1, \dots, N_j)$ ($1 \le j \le 3$) with $M_i \le (6X)^{1/3}$ and $\prod M_i \prod N_i \asymp X$ belongs to at least one of the following three regimes:
 \begin{enumerate}
   \item[\textup{(A)}] \emph{(Unbalanced Type~II):} Some subset of the $2j$ variables has product $A$ satisfying $Y_1 \le A \le Y_2$.
   \item[\textup{(B)}] \emph{(Type~I):} Exactly one smooth variable $N_{i_1}$ exceeds $Y_2$, and the product $D$ of all remaining $2j - 1$ variables satisfies $D < Y_1 = X^\eta$.
@@ -176,7 +176,7 @@ Set $Y_1 := X^\eta$ and $Y_2 := Q X^{-\eta} = X^{\theta - \eta}$. For $X$ suffic
 \end{lemma}
 
 \begin{proof}
-Suppose (A) fails, so no sub-product lies in $[Y_1, Y_2]$. Partition the $2j$ variables into $\mathcal{S}_{\mathrm{small}} := \{V : V < Y_1\}$ and $\mathcal{S}_{\mathrm{large}} := \{V : V > Y_2\}$. By~\eqref{eq:eta_ineqs}, every M\"obius variable satisfies $M_i \le X^{1/3} < X^{\theta - \eta} = Y_2$ for large $X$, hence every $M_i$ lies in $\mathcal{S}_{\mathrm{small}}$. Let $D := \prod_{V \in \mathcal{S}_{\mathrm{small}}} V$. If $D \ge Y_1$, multiplying elements of $\mathcal{S}_{\mathrm{small}}$ greedily produces a first partial product $\ge Y_1$, which must lie in $[Y_1, Y_1^2) \subset [Y_1, Y_2]$ by~\eqref{eq:eta_ineqs}, contradicting the failure of~(A). Thus $D < Y_1$.
+Suppose (A) fails, so no sub-product lies in $[Y_1, Y_2]$. Partition the $2j$ variables into $\mathcal{S}_{\mathrm{small}} := \{V : V < Y_1\}$ and $\mathcal{S}_{\mathrm{large}} := \{V : V > Y_2\}$. By~\eqref{eq:eta_ineqs}, every M\"obius variable satisfies $M_i \le (6X)^{1/3} < X^{\theta - \eta} = Y_2$ for large $X$, hence every $M_i$ lies in $\mathcal{S}_{\mathrm{small}}$. Let $D := \prod_{V \in \mathcal{S}_{\mathrm{small}}} V$. If $D \ge Y_1$, multiplying elements of $\mathcal{S}_{\mathrm{small}}$ greedily produces a first partial product $\ge Y_1$, which must lie in $[Y_1, Y_1^2) \subset [Y_1, Y_2]$ by~\eqref{eq:eta_ineqs}, contradicting the failure of~(A). Thus $D < Y_1$.
 
 Consequently every element of $\mathcal{S}_{\mathrm{large}}$ is a smooth variable $N_i > Y_2$. Clearly $|\mathcal{S}_{\mathrm{large}}| \ge 1$ (since $D < X^\eta \ll X$). On the other hand, $|\mathcal{S}_{\mathrm{large}}| \ge 3$ is impossible for large $X$ because by~\eqref{eq:eta_ineqs}, $Y_2^3 = X^{3(\theta - \eta)} \gg X^{1 + \eta} \gg X$. Thus $|\mathcal{S}_{\mathrm{large}}| \in \{1, 2\}$, giving~(B) or~(C).
 \end{proof}
@@ -198,7 +198,7 @@ Let $\eta, \sigma$ be as in~\eqref{eq:params}, and let $0 < \ep' < \frac{1}{100}
 \end{lemma}
 
 \begin{proof}
-For~(ii), the single smooth variable $n \sim N$ detects $d \mid (p + 2q_0)$ with odd $d \sim D < X^\eta$. Since $d < X^\eta < Q < q_0$, we have $(d, 2q_0) = 1$, and Paper~13~\cite[\S 2, Step~2]{Arzeno2026P13} (character detection $\bmod\, d$ plus Heath-Brown's quadratic large sieve~\cite[Theorem~2]{HB95}) gives immediately
+For~(ii), the single smooth variable $n \sim N$ detects $d \mid (p + 2q_0)$ with odd $d \sim D < X^\eta$. Since $d < X^\eta < Q < q_0$, we have $(d, 2q_0) = 1$, and Paper~13~\cite[\S 2, Step~2]{Arzeno2026P13} (character detection $\bmod\, d$ plus Heath-Brown's quadratic large sieve~\cite[Theorem~1]{HB95}) gives immediately
 \[
   |S_{\mathrm{B}}| \;\ll_{\ep'}\; X^{\eta + 2\ep'}\bigl(Q X^{1/2} + Q^{1/2} X\bigr)
   \;=\; X Q \cdot X^{\eta + 2\ep'}\bigl(X^{-1/2} + Q^{-1/2}\bigr),
@@ -229,7 +229,7 @@ with $D < X^\eta$, $N_1, N_2 > X^{\theta - \eta}$, $D N_1 N_2 \asymp X$, and
   \qquad
   |c_d| \le \tau_4(d)\log X,\quad d \sim D.
 \]
-We now apply Heath-Brown's identity~\eqref{eq:HB_K3} ($K = 3$, $Z = X^{1/3}$) to $\Lambda(p)$ inside $S_{\mathrm{C}}(D, N_1, N_2)$. By Lemma~\ref{lem:covering}, every dyadic box of $\Lambda(p)$ falls into Regime~(A), (B), or~(C):
+We now apply Heath-Brown's identity~\eqref{eq:HB_K3} ($K = 3$, $Z = (6X)^{1/3}$) to $\Lambda(p)$ inside $S_{\mathrm{C}}(D, N_1, N_2)$. By Lemma~\ref{lem:covering}, every dyadic box of $\Lambda(p)$ falls into Regime~(A), (B), or~(C):
 
 \begin{itemize}
   \item \textbf{Regime~(C,\,A)} ($p = u v$ with $X^\eta \le U \le Q X^{-\eta}$): Rewrite the sum with $r = u v + 2q_0$ as the outer variable:
@@ -238,14 +238,14 @@ We now apply Heath-Brown's identity~\eqref{eq:HB_K3} ($K = 3$, $Z = X^{1/3}$) to
     \sum_{\substack{v \sim V,\; q_0 \sim Q \\ u v + 2q_0 = r}} \beta'_v\,\Phi\!\left(\frac{uv}{X}\right)\1_b(q_0)\Lambda(q_0)\left(\frac{r}{q_0}\right).
   \]
   Since $|f_{D, N_1, N_2}(r)| \le \tau_6(r)\log X$, we have $\sum_{r \le 6X} |f_{D, N_1, N_2}(r)|^2 \ll X (\log X)^{37}$. Applying Cauchy--Schwarz over $(r, u)$, replacing $f_{D, N_1, N_2}(r)$ by a fixed nonnegative smooth majorant $\Psi_0(r/X)$, and repeating the proof of Lemma~\ref{lem:regimes_AB}(i) with $r \leftrightarrow p$ swapped (using $u v_2 = u v_1 + 2(q_1 - q_2)$ and Taylor--Mellin separation on $\Phi(u v_1/X)\Phi(u v_2/X)$) yields the exact same bound as Lemma~\ref{lem:regimes_AB}(i).
-  \item \textbf{Regime~(C,\,B)} ($p = d' u$ with odd $d' \sim D' < X^\eta$ and $u$ smooth): Here $p \equiv a \pmod 8$ and $d' \mid p$ become the congruence $d n_1 n_2 \equiv 2q_0 \pmod{d'}$ and $d n_1 n_2 \equiv a + 2b \pmod 8$. Detecting both congruences by Dirichlet characters $\psi \pmod{8 d'}$ (note $(d', 2q_0) = 1$), separating $\Phi((d n_1 n_2 - 2q_0)/X)$ by Taylor--Mellin (cost $X^\sigma$), and applying Cauchy--Schwarz in $q_0$ followed by Heath-Brown's quadratic large sieve~\cite[Theorem~2]{HB95} on \emph{both} $n_1 \sim N_1$ and $n_2 \sim N_2$ (after pulling out squares $n_i = s_i^2 r_i$) gives, for each fixed $(d, d', \psi)$,
+  \item \textbf{Regime~(C,\,B)} ($p = d' u$ with odd $d' \sim D' < X^\eta$ and $u$ smooth): Here $p \equiv a \pmod 8$ and $d' \mid p$ become the congruence $d n_1 n_2 \equiv 2q_0 \pmod{d'}$ and $d n_1 n_2 \equiv a + 2b \pmod 8$. Detecting both congruences by Dirichlet characters $\psi \pmod{8 d'}$ (note $(d', 2q_0) = 1$), separating $\Phi((d n_1 n_2 - 2q_0)/X)$ by Taylor--Mellin (cost $X^\sigma$), and applying Cauchy--Schwarz in $q_0$ followed by Heath-Brown's quadratic large sieve~\cite[Theorem~1]{HB95} on \emph{both} $n_1 \sim N_1$ and $n_2 \sim N_2$ (after pulling out squares $n_i = s_i^2 r_i$) gives, for each fixed $(d, d', \psi)$,
   \[
     \ll_{\ep'} X^{\sigma + 2\ep'}\bigl(Q^{1/2} N_1^{1/2} + N_1\bigr)\bigl(Q^{1/2} N_2^{1/2} + N_2\bigr).
   \]
   Summing over $\psi \pmod{8 d'}$ (canceling $1/\phi(8d')$) and $d \sim D$, $d' \sim D'$ (cost $D D' < X^{2\eta}$), and using $D N_1 N_2 \asymp X$ and $N_1, N_2 > X^{\theta - \eta}$, yields
   \begin{equation}\label{eq:CB_bound}
     |S_{\mathrm{C, B}}| \;\ll_{\ep'}\; X Q \cdot X^{2\eta + \sigma + 2\ep'}\bigl(X^{-1/2} + Q^{-1/2} N_1^{-1/2} + Q^{-1/2} N_2^{-1/2} + Q^{-1}\bigr)
-    \;\ll\; X Q \cdot X^{\frac{5}{2}\eta + \sigma - \theta + 2\ep'}.
+    \;\ll\; X Q \cdot X^{2\eta + \sigma + \max(-\frac{1}{2},\; \frac{1}{2}\eta - \theta) + 2\ep'}.
   \end{equation}
 \end{itemize}
 
@@ -493,7 +493,7 @@ We now check every regime against $\delta(\theta) = \frac{1}{7}\eta$, where $\et
   \item \emph{Step~0 smoothing~\eqref{eq:step0_err}:} saving $\sigma = \frac{1}{6}\eta > \frac{1}{7}\eta$.
   \item \emph{Regimes~(A) and~(C,\,A) (Lemma~\ref{lem:regimes_AB}(i)):} diagonal saving $\frac{1}{2}\eta > \frac{1}{7}\eta$; off-diagonal saving $\min(\frac{\eta}{4}, \frac{1-\theta}{4}) - \frac{\sigma}{2} = \frac{1}{6}\eta > \frac{1}{7}\eta$ (since $\eta \le \frac{1-\theta}{9} < 1-\theta$); $q_1 \mid s$ remainder saving $\theta - \frac{\sigma}{2} > \frac{1}{3} - \frac{1}{198} > \frac{1}{7}\eta$.
   \item \emph{Regime~(B) (Lemma~\ref{lem:regimes_AB}(ii)):} saving $\min(\frac{\theta}{2}, \frac{1}{2}) - \eta > \frac{1}{6} - \frac{2}{33} = \frac{7}{66} > \frac{2}{231} \ge \frac{1}{7}\eta$.
-  \item \emph{Regime~(C,\,B)~\eqref{eq:CB_bound}:} saving $\theta - \frac{5}{2}\eta - \sigma = \theta - \frac{8}{3}\eta > \frac{1}{3} - \frac{16}{99} = \frac{17}{99} > \frac{1}{7}\eta$.
+  \item \emph{Regime~(C,\,B)~\eqref{eq:CB_bound}:} saving $\min(\frac{1}{2} - 2\eta - \sigma,\; \theta - \frac{5}{2}\eta - \sigma) \ge \min(\frac{1}{2} - \frac{13}{99},\; \frac{1}{3} - \frac{16}{99}) = \frac{17}{99} > \frac{1}{7}\eta$.
   \item \emph{Regime~(C,\,C)~\eqref{eq:CC_final}:} since $\eta \le \frac{1}{9}(1 - \theta)$, the excess over $\delta(\theta) = \frac{1}{7}\eta$ is
   \[
     \frac{25}{64}(1 - \theta) - \left(2 + \frac{5}{6} + \frac{1}{7}\right)\eta

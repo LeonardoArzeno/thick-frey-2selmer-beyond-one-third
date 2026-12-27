@@ -1,10 +1,10 @@
 # Breaking the Q = X^{1/2} Barrier for Thickened Frey Curves: Unconditional Power-Saving 2-Selmer Equidistribution Down to Q = X^{1/3 + ε} via Double Poisson Summation and the Kuznetsov Trace Formula
 
 **Author:** Leonardo Arzeno ([ORCID 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
-**Date:** December 25, 2026 (`v1.0.0`)  
+**Date:** December 25, 2026 (`v1.0.1`)  
 **MSC 2020:** `Primary 11N36, 11G05; Secondary 11L05, 11F72, 11N13`    
 **Repository:** https://github.com/LeonardoArzeno/thick-frey-2selmer-beyond-one-third  
-**Zenodo DOI:** [10.5281/zenodo.25643595](https://doi.org/10.5281/zenodo.25643595) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643595.svg)](https://doi.org/10.5281/zenodo.25643595)
+**Zenodo DOI:** [10.5281/zenodo.25700372](https://doi.org/10.5281/zenodo.25700372) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25700372.svg)](https://doi.org/10.5281/zenodo.25700372)
 
 ## Overview
 
@@ -18,8 +18,8 @@ Shatters the Q = X^{1/2} Cauchy–Schwarz diagonal barrier of Paper 13 (doi:10.5
 
 | File | Size (bytes) | MD5 |
 |---|---:|---|
-| `paper/Artigo5_Frey_Curves_Break_Q_One_Third.pdf` | 576,319 | `EB8060739BDB6E3EE8F175A36A0BADCC` |
-| `paper/Artigo5_Frey_Curves_Break_Q_One_Third.tex` | 50,802 | `FAB7B8D68343C06FE09B73E1DC29BB42` |
+| `paper/Artigo5_Frey_Curves_Break_Q_One_Third.pdf` | 576,840 | `D2027CC5C41BB871AE9EC31E54867A90` |
+| `paper/Artigo5_Frey_Curves_Break_Q_One_Third.tex` | 50,973 | `C6485253367EB316C668E036C74165CF` |
 | `scripts/verify_frey_Q_one_third.py` | 13,443 | `F52631D6CE28EC1CE2CC103864A3FC1D` |
 
 ## Reproducing Verification & PDF
